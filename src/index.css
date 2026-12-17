@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="internship"] {
+  --bg-canvas-start: #ffffff;
+  --bg-canvas-end: #ffffff;
+  --grid-line: rgba(118, 98, 72, 0.045);
+  --grid-sub: rgba(118, 98, 72, 0.022);
+  --accent-primary: #5234dd;
+  --accent-secondary: #e8963a;
+  --accent-deep: #2b211a;
+  --accent-soft: #fae8d2;
+  --accent-mint: #e8f1e2;
+  --text-primary: #1e1a17;
+  --text-muted: #52473d;
+  --surface-clay: rgba(255, 255, 255, 0.98);
+  --surface-pill: rgba(255, 255, 255, 0.99);
+  --border-clay: rgba(226, 214, 198, 0.9);
+  --shadow-color: rgba(74, 54, 34, 0.09);
+  --shadow-accent: rgba(82, 52, 221, 0.24);
+  --shadow-amber: rgba(232, 150, 58, 0.28);
+}
+
+[data-theme="academic"] {
+  --bg-canvas-start: #ffffff;
+  --bg-canvas-end: #ffffff;
+  --grid-line: rgba(102, 86, 118, 0.045);
+  --grid-sub: rgba(102, 86, 118, 0.022);
+  --accent-primary: #6b46c1;
+  --accent-secondary: #e28b3b;
+  --accent-deep: #261e2e;
+  --accent-soft: #efe6fb;
+  --accent-mint: #e8f1e2;
+  --text-primary: #1e1a17;
+  --text-muted: #524756;
+  --surface-clay: rgba(255, 255, 255, 0.98);
+  --surface-pill: rgba(255, 255, 255, 0.99);
+  --border-clay: rgba(222, 212, 228, 0.9);
+  --shadow-color: rgba(64, 48, 76, 0.09);
+  --shadow-accent: rgba(107, 70, 193, 0.24);
+  --shadow-amber: rgba(226, 139, 59, 0.26);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-serif-display {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Smooth architectural theme transition */
+.theme-transition {
+  transition:
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp pure white canvas (grid-free) */
+.arch-grid-bg {
+  background-color: #ffffff;
+  background-image: none;
+  transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp warm ivory paper surface with subtle tactile inner highlight */
+.clay-surface {
+  background: var(--surface-clay);
+  border: 1.5px solid var(--border-clay);
+  box-shadow:
+    0 18px 42px -18px var(--shadow-color),
+    0 6px 16px -8px rgba(40, 30, 20, 0.06),
+    inset 0 2px 4px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 5px rgba(130, 104, 76, 0.04);
+}
+
+.clay-pill {
+  background: var(--surface-pill);
+  border: 1px solid var(--border-clay);
+  box-shadow:
+    0 6px 16px -8px var(--shadow-color),
+    0 2px 5px -2px rgba(40, 30, 20, 0.05),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 3px rgba(130, 104, 76, 0.04);
+}
+
+/* Warm golden-apricot CTA button matching reference image "EXPLORE PROJECT" */
+.clay-btn-primary {
+  background: linear-gradient(180deg, #fad089 0%, #f1b357 100%);
+  color: #1e1a17 !important;
+  border: 1.5px solid #cf8631;
+  box-shadow:
+    0 10px 22px -10px var(--shadow-amber),
+    0 3px 8px -3px rgba(40, 26, 12, 0.12),
+    inset 0 2px 3px rgba(255, 250, 238, 0.85),
+    inset 0 -2px 4px rgba(182, 106, 26, 0.18);
+}
+
+.clay-btn-primary:hover {
+  background: linear-gradient(180deg, #fcd798 0%, #f5bc63 100%);
+  box-shadow:
+    0 14px 28px -10px var(--shadow-amber),
+    0 5px 12px -4px rgba(40, 26, 12, 0.16),
+    inset 0 2px 4px rgba(255, 252, 244, 0.92);
+}
+
+.clay-input {
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(138, 114, 88, 0.22);
+  box-shadow:
+    inset 0 2px 5px rgba(80, 60, 40, 0.04),
+    0 1px 2px rgba(255, 255, 255, 0.92);
+}
+
+.clay-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow:
+    inset 0 2px 4px rgba(80, 60, 40, 0.04),
+    0 0 0 3px var(--accent-soft);
+}
+
+@keyframes cornerDoodleBlinkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+  42% {
+    opacity: 0.18;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  82% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cornerDoodleIdleBlink {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    transform: scale(0.94);
+  }
+}
+
+.doodle-corner-burst {
+  animation: cornerDoodleBlinkBurst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.doodle-corner-pulse {
+  animation: cornerDoodleIdleBlink 1.7s ease-in-out infinite;
+  animation-delay: 0.95s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-corner-burst,
+  .doodle-corner-pulse {
+    animation: none;
+  }
+}
